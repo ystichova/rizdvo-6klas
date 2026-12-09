@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Різдвяна листівка</title>
+<meta name="claude:search" content="Інтерактивний урок інформатики для 6 класу про векторну графіку. Можна збільшувати прикрасу-сніжинку й бачити різницю між растром і вектором, малювати різдвяну листівку у вбудованому редакторі фігур, додавати текст і пройти тест. Різдвяна тема, українською.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Ідея: нічне зимове небо як акцент, світла «паперова» сторінка з синіми та теплими помаранчевими акцентами. */
+:root{--bg:#eef5fb;--ink:#10243d;--muted:#4d6480;--card:#ffffff;--line:#cfdceb;--accent:#1f6fd1;--warm:#d9650f;--good:#1b8a4b;--bad:#c0392b;--night:#0f2447;
+--fd:'Unbounded','Nunito',system-ui,sans-serif;--fb:'Nunito',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1528;--ink:#e8f1fb;--muted:#9db3cc;--card:#112448;--line:#25406b;--accent:#6fb1ff;--warm:#ffa65c;--good:#4cc582;--bad:#ff7b6b;--night:#08122a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1528;--ink:#e8f1fb;--muted:#9db3cc;--card:#112448;--line:#25406b;--accent:#6fb1ff;--warm:#ffa65c;--good:#4cc582;--bad:#ff7b6b;--night:#08122a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:18px;line-height:1.55}
+h1,h2,h3{font-family:var(--fd);line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0 0 .8em;max-width:65ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--night);color:#eaf3ff;padding:44px 0 36px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(30px,6vw,56px);font-weight:800}
+.hero p{color:#bcd0ea;margin-top:14px}
+.hero .flakes{position:absolute;right:-20px;top:-20px;width:300px;opacity:.18;pointer-events:none}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.steps a{display:block;padding:8px 14px;border:1px solid #3a5a8c;border-radius:999px;color:#eaf3ff;text-decoration:none;font-weight:700;font-size:15px}
+.steps a:hover{background:#1c3a6b}
+.goal{display:inline-block;margin-top:18px;padding:6px 12px;background:#ffd9b8;color:#4a2300;border-radius:8px;font-weight:800;font-size:15px}
+</style>
+<header class="hero">
+  <svg class="flakes" id="heroFlake" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h1>Різдвяна листівка</h1>
+    <p>Інформатика, 6 клас. Тема: створення, редагування і форматування векторних зображень, додавання тексту до графічних зображень. Практика: різдвяна листівка з твоїм власним привітанням.</p>
+    <span class="goal">Мета: навчитися створювати, редагувати й форматувати векторні зображення та додавати до них текст</span>
+    <div class="elfbox">
+      <div class="bubble" id="elfsay">Привіт! Я ельфійка Зоряна. Спочатку подбаємо про очі й поставу.</div>
+      <svg class="elf" viewBox="0 0 200 250" role="img" aria-label="Ельфійка Зоряна з блокнотом і олівцем">
+        <defs><clipPath id="hatClip"><path d="M60,66 C62,30 90,12 126,12 C150,12 166,26 172,44 C158,34 146,36 138,48 C134,56 138,62 142,66 Z"/></clipPath></defs>
+        <path d="M58,205 Q58,152 100,150 Q142,152 142,205 L146,250 L54,250 Z" fill="#2e8b4f"/>
+        <rect x="56" y="226" width="90" height="11" fill="#d8353a"/>
+        <rect x="94" y="224" width="12" height="15" rx="2" fill="#f2b632" stroke="#b8860b" stroke-width="1.5"/>
+        <ellipse cx="100" cy="153" rx="36" ry="13" fill="#fff7ee"/>
+        <circle cx="100" cy="184" r="4.5" fill="#f2b632" stroke="#b8860b"/>
+        <circle cx="100" cy="205" r="4.5" fill="#f2b632" stroke="#b8860b"/>
+        <g transform="rotate(-7 132 204)">
+          <rect x="108" y="178" width="48" height="58" rx="5" fill="#c9a36b" stroke="#8d6a38" stroke-width="2"/>
+          <rect x="113" y="186" width="38" height="45" rx="2" fill="#fff8e8"/>
+          <path d="M118,196 H146 M118,204 H146 M118,212 H146 M118,220 H138" stroke="#cdb98c" stroke-width="1.6"/>
+          <circle cx="118" cy="178" r="2.8" fill="#6b4a22"/><circle cx="130" cy="178" r="2.8" fill="#6b4a22"/><circle cx="142" cy="178" r="2.8" fill="#6b4a22"/>
+        </g>
+        <path d="M134,168 Q152,190 146,212" stroke="#2e8b4f" stroke-width="17" stroke-linecap="round" fill="none"/>
+        <circle cx="145" cy="214" r="8.5" fill="#ffd9bf"/>
+        <rect x="90" y="134" width="20" height="22" fill="#f2c4a4"/>
+        <path d="M66,168 Q70,182 84,187" stroke="#2e8b4f" stroke-width="17" stroke-linecap="round" fill="none"/>
+        <g id="pencil">
+          <line x1="94" y1="190" x2="122" y2="203" stroke="#d8353a" stroke-width="5" stroke-linecap="round"/>
+          <line x1="121" y1="202.5" x2="127" y2="205.5" stroke="#e9c48a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="128.5" cy="206.3" r="1.6" fill="#333"/>
+          <circle cx="90" cy="189" r="8.5" fill="#ffd9bf"/>
+        </g>
+        <g id="head">
+          <circle cx="52" cy="80" r="21" fill="#e8521f"/><circle cx="148" cy="80" r="21" fill="#e8521f"/>
+          <circle cx="45" cy="100" r="13" fill="#e8521f"/><circle cx="155" cy="100" r="13" fill="#e8521f"/>
+          <circle cx="50" cy="114" r="9" fill="#e8521f"/><circle cx="150" cy="114" r="9" fill="#e8521f"/>
+          <path d="M62,98 L28,83 L60,120 Z" fill="#ffd9bf"/><path d="M58,101 L40,93 L57,113 Z" fill="#ffb8a0"/>
+          <path d="M138,98 L172,83 L140,120 Z" fill="#ffd9bf"/><path d="M142,101 L160,93 L143,113 Z" fill="#ffb8a0"/>
+          <ellipse cx="100" cy="100" rx="41" ry="43" fill="#ffd9bf"/>
+          <circle cx="72" cy="113" r="8" fill="#ff9a8a" opacity=".6"/><circle cx="128" cy="113" r="8" fill="#ff9a8a" opacity=".6"/>
+          <g fill="#d98a6a"><circle cx="68" cy="108" r="1.2"/><circle cx="74" cy="110" r="1.2"/><circle cx="70" cy="114" r="1.2"/><circle cx="132" cy="108" r="1.2"/><circle cx="126" cy="110" r="1.2"/><circle cx="130" cy="114" r="1.2"/></g>
+          <g id="eyeL"><ellipse cx="82" cy="96" rx="11" ry="12" fill="#fff" stroke="#e0c8b8"/>
+            <g id="pupL"><circle cx="82" cy="97" r="8.2" fill="#2f9d56"/><circle cx="82" cy="97" r="4" fill="#10261a"/><circle cx="85" cy="93" r="2.4" fill="#fff"/></g></g>
+          <g id="eyeR"><ellipse cx="118" cy="96" rx="11" ry="12" fill="#fff" stroke="#e0c8b8"/>
+            <g id="pupR"><circle cx="118" cy="97" r="8.2" fill="#2f9d56"/><circle cx="118" cy="97" r="4" fill="#10261a"/><circle cx="121" cy="93" r="2.4" fill="#fff"/></g></g>
+          <path d="M70,88 Q82,80 94,88 M106,88 Q118,80 130,88" stroke="#7a2d12" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M70,79 Q82,73 94,78 M106,78 Q118,73 130,79" stroke="#b8431a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="100" cy="109" rx="3.2" ry="2.2" fill="#f0a58a"/>
+          <g id="mouth"><path d="M84,122 Q100,145 116,122 Z" fill="#8f2230"/><path d="M88,123.2 Q100,128 112,123.2 L112,122 L88,122 Z" fill="#fff"/><ellipse cx="100" cy="133" rx="7" ry="3.5" fill="#ff8fa0"/></g>
+          <path d="M60,66 C62,30 90,12 126,12 C150,12 166,26 172,44 C158,34 146,36 138,48 C134,56 138,62 142,66 Z" fill="#d8353a"/>
+          <g clip-path="url(#hatClip)" stroke="#2f9a52" stroke-width="11"><path d="M92,4 L82,80"/><path d="M116,4 L106,80"/><path d="M140,4 L130,80"/><path d="M164,4 L154,80"/></g>
+          <ellipse cx="100" cy="67" rx="48" ry="11" fill="#fff7ee"/>
+          <g fill="#fff7ee"><circle cx="58" cy="68" r="8"/><circle cx="72" cy="71" r="8"/><circle cx="86" cy="72" r="8"/><circle cx="100" cy="73" r="8"/><circle cx="114" cy="72" r="8"/><circle cx="128" cy="71" r="8"/><circle cx="142" cy="68" r="8"/></g>
+          <g id="bell"><circle cx="174" cy="53" r="8" fill="#f2b632" stroke="#b8860b" stroke-width="1.5"/><path d="M170,57 H178" stroke="#b8860b" stroke-width="1.5"/><circle cx="171" cy="50" r="2" fill="#fff6c9"/></g>
+        </g>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li><a href="#bezpeka">Техніка безпеки</a></li>
+      <li><a href="#krok1">1. Растр чи вектор</a></li>
+      <li><a href="#krok2">2. Малюємо листівку</a></li>
+      <li><a href="#krok3">3. Текст на малюнку</a></li>
+      <li><a href="#pamyatka">4. Пам'ятка</a></li>
+      <li><a href="#krok5">5. Перевір себе</a></li>
+      <li><a href="#krok6">6. Оцінка</a></li>
+    </ol>
+  </div>
+</header>
+
+<style>
+.sec{padding:44px 0;border-bottom:1px solid var(--line)}
+.sec h2{font-size:clamp(22px,3.6vw,32px);margin-bottom:14px}
+.num{display:inline-block;color:var(--warm);margin-right:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+</style>
+
+<section class="sec" id="bezpeka"><div class="wrap">
+<style>
+.safegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 26px}
+.sg{padding:16px;border-radius:14px;color:#10243d;border-top:6px solid}
+.sg b{display:block;font-family:var(--fd);font-size:15px;margin-bottom:6px}
+.sg p{font-size:16px;margin:0}
+.sg1{background:#dcecff;border-color:#2f7de1}.sg2{background:#ffe3d1;border-color:#e8731a}
+.sg3{background:#dcf3e3;border-color:#2e9b5a}.sg4{background:#f0e4ff;border-color:#8a5bd6}
+.eyebox{display:grid;grid-template-columns:minmax(0,1fr) 1fr;gap:16px;align-items:center}
+.track{position:relative;height:220px;border-radius:14px;background:var(--night);overflow:hidden;border:1px solid var(--line)}
+.eyes{position:absolute;left:50%;top:50%;width:320px;max-width:90%;transform:translate(-50%,-50%)}
+.eye,.pupil{transform-box:fill-box;transform-origin:center}
+.shortsafe{margin:0 0 16px;padding-left:22px;display:grid;gap:4px}
+.etext{font-weight:800;font-size:20px;min-height:56px}
+.ecount{color:var(--muted);font-size:15px;margin:6px 0 12px}
+.ebtn{padding:10px 18px;border:2px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;font-weight:800}
+@media (max-width:820px){.safegrid{grid-template-columns:1fr 1fr}.eyebox{grid-template-columns:1fr}}
+@media (max-width:480px){.safegrid{grid-template-columns:1fr}}
+</style>
+<h2><span class="num">!</span>Техніка безпеки</h2>
+<ul class="shortsafe">
+  <li>Сиди прямо, екран на відстані 50–70 см.</li>
+  <li>Не торкайся проводів, їжу й напої постав подалі.</li>
+  <li>Кожні 20 хвилин відводь очі від екрана.</li>
+</ul>
+<div class="eyebox">
+  <div class="track" id="track" aria-hidden="true">
+    <svg class="eyes" viewBox="0 0 300 80">
+      <g class="eye"><ellipse cx="90" cy="40" rx="42" ry="28" fill="#f4f8ff"/><g class="pupil"><circle cx="90" cy="40" r="14" fill="#2a6fd6"/><circle cx="90" cy="40" r="7" fill="#0b1830"/><circle cx="85" cy="35" r="3" fill="#fff"/></g></g>
+      <g class="eye"><ellipse cx="210" cy="40" rx="42" ry="28" fill="#f4f8ff"/><g class="pupil"><circle cx="210" cy="40" r="14" fill="#2a6fd6"/><circle cx="210" cy="40" r="7" fill="#0b1830"/><circle cx="205" cy="35" r="3" fill="#fff"/></g></g>
+    </svg>
+  </div>
+  <div>
+    <div class="etext" id="etext" role="status" aria-live="polite">Вправа для очей: 1 хвилина.</div>
+    <div class="ecount" id="ecount">Не повертай голову, рухай лише очима.</div>
+    <button class="ebtn" id="eyebtn">Почати вправу</button>
+  </div>
+</div>
+</div></section>
+
+<section class="sec" id="krok1"><div class="wrap">
+<style>
+.zoomrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.view{height:260px;overflow:hidden;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;position:relative}
+.view .tag{position:absolute;left:10px;top:8px;font-weight:800;font-size:14px;color:var(--muted)}
+.view svg,.view canvas{width:120px;height:120px;transform-origin:center;color:var(--accent)}
+.view canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+.zctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.zctl input{flex:1;min-width:200px;accent-color:var(--accent)}
+.zval{font-family:var(--fd);font-size:20px;min-width:90px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.facts h3{font-size:16px;margin-bottom:8px}
+.facts ul{margin:0;padding-left:20px}
+@media (max-width:620px){.zoomrow,.facts{grid-template-columns:1fr}}
+</style>
+<h2><span class="num">1</span>Растр чи вектор?</h2>
+<p>Це одна й та сама сніжинка. Тягни повзунок і дивись, що станеться, коли збільшувати зображення.</p>
+<div class="zoomrow">
+  <div class="view"><span class="tag">Растрове: піксели</span><canvas id="rast" width="30" height="30" aria-label="Растрова сніжинка"></canvas></div>
+  <div class="view"><span class="tag">Векторне: фігури</span><svg id="vect" viewBox="-50 -50 100 100" aria-label="Векторна сніжинка"></svg></div>
+</div>
+<div class="zctl">
+  <label for="zoom"><b>Збільшення</b></label>
+  <input type="range" id="zoom" min="1" max="12" step="0.5" value="1">
+  <span class="zval" id="zval">×1</span>
+</div>
+<p id="zmsg" style="margin-top:10px;color:var(--muted)">Поки що обидві сніжинки виглядають гарно.</p>
+<div class="facts">
+  <div class="card"><h3>Растрове зображення</h3><ul><li>Складається з пікселів</li><li>Під час збільшення втрачає якість</li><li>Приклад: фотографія</li></ul></div>
+  <div class="card"><h3>Векторне зображення</h3><ul><li>Складається з фігур: кіл, ліній, многокутників</li><li>Збільшується без втрати якості</li><li>Файл зазвичай невеликий. Формат: SVG</li></ul></div>
+</div>
+</div></section>
+
+<section class="sec" id="krok2"><div class="wrap">
+<style>
+.edgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start;margin-top:16px}
+.stage{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+#ed{display:block;width:100%;height:auto;touch-action:none;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tb{padding:8px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:700;font-size:15px}
+.tb:hover{border-color:var(--accent)}
+.tb.add{border-color:var(--accent);color:var(--accent)}
+.tb.danger{color:var(--bad)}
+.panel{display:grid;gap:10px}
+.panel h3{font-size:15px}
+.panel label{display:grid;gap:4px;font-size:15px;font-weight:700}
+.panel input[type=range]{accent-color:var(--accent);width:100%}
+.panel input[type=color]{width:100%;height:36px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.panel input[type=text],.panel select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.panel .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+.panel fieldset:disabled{opacity:.45}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.check li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.check .box{flex:none;width:22px;height:22px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:14px;font-weight:800;margin-top:2px}
+.check li.ok .box{background:var(--good);border-color:var(--good);color:#fff}
+.check li.ok span:last-child{color:var(--muted);text-decoration:line-through}
+.prog{font-family:var(--fd);font-size:16px;margin:10px 0 6px}
+.done{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--good);color:#fff;font-weight:800}
+.done.show{display:block}
+.codebox{width:100%;height:120px;margin-top:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px;display:none}
+.hint{font-size:15px;color:var(--muted)}
+@media (max-width:820px){.edgrid{grid-template-columns:1fr}}
+</style>
+<h2><span class="num">2</span>Малюємо листівку</h2>
+<p>Додавай фігури кнопками. Клацни на фігуру, щоб вибрати її, і перетягни. Shift+клацання вибирає кілька фігур. Виконай усі пункти чек-листа.</p>
+<div class="tools" role="toolbar" aria-label="Додати фігуру">
+  <button class="tb add" data-add="circle">+ Коло</button>
+  <button class="tb add" data-add="rect">+ Прямокутник</button>
+  <button class="tb add" data-add="tri">+ Трикутник</button>
+  <button class="tb add" data-add="star">+ Зірка</button>
+  <button class="tb add" data-add="text">+ Текст</button>
+  <button class="tb" id="sample">Показати зразок</button>
+  <button class="tb danger" id="clear">Очистити</button>
+</div>
+<div class="edgrid">
+  <div>
+    <div class="stage">
+      <svg id="ed" viewBox="0 0 640 400" role="img" aria-label="Полотно листівки">
+        <rect id="bgr" width="640" height="400" fill="#17335f"/>
+        <g id="scene"></g><g id="over" pointer-events="none"></g>
+      </svg>
+    </div>
+    <div class="tools" style="margin-top:12px" role="toolbar" aria-label="Дії з вибраними фігурами">
+      <button class="tb" id="grp">Групувати</button>
+      <button class="tb" id="ungrp">Розгрупувати</button>
+      <button class="tb" id="front">На передній план</button>
+      <button class="tb" id="back">На задній план</button>
+      <button class="tb" id="dup">Копіювати</button>
+      <button class="tb danger" id="del">Видалити</button>
+    </div>
+    <p class="hint">Підказка: стрілки на клавіатурі зсувають вибрану фігуру, Delete видаляє її.</p>
+  </div>
+  <div class="panel">
+    <div class="card">
+      <h3>Властивості</h3>
+      <fieldset id="props" disabled>
+        <div class="two">
+          <label>Заливка<input type="color" id="pfill" value="#ffffff"></label>
+          <label>Контур<input type="color" id="pstroke" value="#ffffff"></label>
+        </div>
+        <label id="lw">Ширина<input type="range" id="pw" min="10" max="400" value="90"></label>
+        <label id="lh">Висота<input type="range" id="ph" min="10" max="400" value="90"></label>
+        <label id="lt">Текст<input type="text" id="ptext" maxlength="40"></label>
+        <label id="lf">Розмір шрифту<input type="range" id="pfs" min="14" max="80" value="36"></label>
+        <label id="lfont">Шрифт<select id="pfont"><option>Nunito</option><option>Unbounded</option><option>Georgia</option></select></label>
+      </fieldset>
+      <label style="margin-top:10px">Колір тла<input type="color" id="pbg" value="#17335f"></label>
+    </div>
+    <div class="card">
+      <h3>Чек-лист</h3>
+      <div class="prog" id="prog">0 із 6</div>
+      <ul class="check" id="check"></ul>
+      <div class="done" id="done">Листівка готова! Скопіюй SVG і надішли вчителеві.</div>
+      <button class="tb" id="copy" style="margin-top:10px;width:100%">Скопіювати SVG</button>
+      <textarea class="codebox" id="code" readonly aria-label="Код SVG"></textarea>
+    </div>
+  </div>
+</div>
+<style>
+.variants{margin-top:30px}
+.vtabs{display:flex;gap:8px;margin:12px 0}
+.vtab{padding:10px 18px;border:2px solid var(--line);border-radius:999px;background:var(--card);font-weight:800}
+.vtab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.vpanel ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.vpanel[hidden]{display:none}
+.vnote{margin-top:12px;font-size:15px;color:var(--muted)}
+.vpanel ol.long{gap:12px}
+.vpanel ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.trouble{margin-top:16px;padding:14px;border-radius:12px;background:#ffe9d6;color:#4a2300}
+.trouble b{display:block;margin-bottom:6px}
+</style>
+<div class="variants">
+  <h3 style="font-size:22px">Створи справжню листівку у своєму сервісі</h3>
+  <p>Редактор вище для тренування. Підсумкову листівку створи в одному з двох сервісів, які обрав учитель.</p>
+  <div class="vtabs" role="tablist" aria-label="Вибір сервісу">
+    <button class="vtab" role="tab" id="tab-gs" aria-selected="true" aria-controls="pan-gs">Google Презентації</button>
+    <button class="vtab" role="tab" id="tab-cv" aria-selected="false" aria-controls="pan-cv">Canva</button>
+  </div>
+  <div class="card vpanel" id="pan-gs" role="tabpanel" aria-labelledby="tab-gs">
+    <ol>
+      <li>Відкрий Google Презентації й створи порожню презентацію. Назви файл «Прізвище_Зима».</li>
+      <li>Тло: праворуч натисни «Тло» і вибери темно-синій колір нічного неба.</li>
+      <li>Фігури: Вставлення → Фігура → Фігури. Для кола або квадрата тримай Shift.</li>
+      <li>Колір: на панелі інструментів «Колір заливки» і «Колір межі».</li>
+      <li>Ялинка і подарунок: виділи частини кожного, потім Упорядкувати → Групувати.</li>
+      <li>Шари: Упорядкувати → Порядок → На передній план або На задній план.</li>
+      <li>Текст: Вставлення → Текстове поле. Напиши власне привітання, яке придумав(ла) сам(а), і вибери шрифт із кирилицею.</li>
+      <li>Збережи: Файл → Завантажити → PNG або SVG. Надішли посилання в Classroom.</li>
+    </ol>
+  </div>
+  <div class="card vpanel" id="pan-cv" role="tabpanel" aria-labelledby="tab-cv" hidden>
+    <ol class="long">
+      <li><b>Підготовка.</b> Відкрий посилання, яке надіслав учитель у Classroom, на комп'ютері в браузері. Увійди в обліковий запис, який вказав учитель.</li>
+      <li><b>Створи дизайн.</b> На головній сторінці натисни «Створити дизайн» → «Власний розмір». Введи ширину 1600 і висоту 1000 пікселів і натисни «Створити новий дизайн». Відкриється порожня біла сторінка.</li>
+      <li><b>Зроби тло.</b> Клацни на порожню сторінку. Угорі зліва з'явиться квадратик «Колір тла». Натисни його й вибери темно-синій колір, наприклад код #17335F.</li>
+      <li><b>Знайди фігури.</b> У лівій панелі відкрий «Елементи» і прокрути до розділу «Фігури» (або напиши в пошуку слово «коло»). Клацни на фігуру, і вона з'явиться на сторінці.
+        <ul>
+          <li>Тягни за кутову точку: фігура змінює розмір, а пропорції зберігаються. Так коло лишається колом.</li>
+          <li>Тягни за бічну точку: фігура розтягується в одну сторону. Так з кола виходить овал.</li>
+          <li>Щоб перемістити, тримай фігуру мишкою посередині й перетягни.</li>
+        </ul></li>
+      <li><b>Змінюй колір.</b> Виділи фігуру. Угорі з'явиться кольорова плитка: натисни її й вибери колір заливки. Поруч є кнопка контуру: там можна обрати товщину й колір лінії по краю фігури.</li>
+      <li><b>Намалюй ялинку.</b> Додай три трикутники різного розміру, розмісти їх один над одним і зроби зеленими. Додай коричневий прямокутник-стовбур. Додай кілька кіл-прикрас і зірку на верхівці.</li>
+      <li><b>Налаштуй шари.</b> Якщо одна фігура закриває іншу, виділи потрібну й натисни «Позиція» → вкладка «Упорядкувати». Обери «Вперед», «Назад», «На передній план» або «На задній план». Те, що розташоване вище, закриває те, що нижче.</li>
+      <li><b>Згрупуй.</b> Виділи всі частини ялинки: клацни першу, а потім натискай решту з клавішею Shift (або обведи їх рамкою мишки на порожньому місці). Натисни «Групувати» вгорі або Ctrl+G. Тепер ялинка рухається як один об'єкт. Те саме зроби з подарунком. Щоб розгрупувати, натисни Ctrl+Shift+G.</li>
+      <li><b>Копіюй.</b> Щоб зробити ще одну сніжинку, виділи її й натисни Ctrl+C, потім Ctrl+V. Новій сніжинці зміни розмір.</li>
+      <li><b>Додай свій текст.</b> У лівій панелі натисни «Текст» → «Додати текстове поле». Двічі клацни на ньому й напиши власне привітання, яке придумав сам або сама. Угорі обери шрифт, розмір і колір літер. Колір літер має відрізнятися від тла, інакше текст не буде видно.</li>
+      <li><b>Перевір українські літери.</b> Напиши в тексті і, ї, є, ґ. Якщо замість них з'явилися дивні знаки, зміни шрифт на інший.</li>
+      <li><b>Збережи.</b> Натисни «Поділитися» → «Завантажити». У списку «Тип файлу» обери PNG і натисни «Завантажити». Надішли файл у Classroom. Якщо файл не відправляється, у меню «Поділитися» створи посилання для перегляду й надішли його вчителю.</li>
+    </ol>
+    <div class="trouble">
+      <b>Якщо щось не виходить</b>
+      <ul>
+        <li>Не бачиш фігуру: її закриває інша. Виділи верхню й відправ її назад.</li>
+        <li>Коло стало овалом: тягни за кутову точку, а не за бічну.</li>
+        <li>Текст не видно: колір літер збігається з тлом. Зміни колір тексту.</li>
+        <li>Фігура не виділяється: вона може бути в групі. Розгрупуй її або клацни ще раз, щоб виділити окрему частину.</li>
+      </ul>
+    </div>
+    <p class="vnote">Canva має вікове обмеження 13+. Для 6 класу працюйте через обліковий запис учителя або за вказівкою вчителя. Файл SVG у Canva зазвичай доступний у платному тарифі, для уроку достатньо PNG.</p>
+  </div>
+  <p class="vnote">Назви кнопок у сервісах можуть трохи відрізнятися залежно від версії інтерфейсу.</p>
+</div>
+</div></section>
+
+<section class="sec" id="krok3"><div class="wrap">
+<style>
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.sample{height:150px;border-radius:12px;display:grid;place-items:center;text-align:center;padding:10px;font-weight:800;font-size:26px}
+.s-bad{background:#cfe3f6;color:#e6f1fb}
+.s-good{background:#12305c;color:#fff}
+.cap{font-weight:800;margin-top:8px}
+.cap.bad{color:var(--bad)}.cap.good{color:var(--good)}
+.fonts{display:grid;gap:8px;margin-top:10px}
+.fonts div{padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:22px}
+.fonts small{display:block;font-family:var(--fb);font-size:13px;color:var(--muted)}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.tips .card h3{font-size:15px;margin-bottom:6px}
+@media (max-width:700px){.tgrid,.tips{grid-template-columns:1fr}}
+</style>
+<h2><span class="num">3</span>Текст на малюнку</h2>
+<p>Текст теж є об'єктом: його можна пересувати, змінювати розмір, колір і шрифт. Головне, щоб його було легко прочитати.</p>
+<div class="tgrid">
+  <div><div class="sample s-bad">З Різдвом!</div><div class="cap bad">Погано: світлий текст на світлому тлі</div></div>
+  <div><div class="sample s-good">З Різдвом!</div><div class="cap good">Добре: контрастний колір</div></div>
+</div>
+<h3 style="font-size:18px;margin-top:24px">Перевір шрифт на українських літерах</h3>
+<p>Деякі шрифти не мають кирилиці й замінюють літери. Перевір, чи гарно виглядають і, ї, є, ґ.</p>
+<div class="fonts">
+  <div style="font-family:'Nunito',sans-serif"><small>Nunito</small>Їжак із ґанку шукає єнота: і, ї, є, ґ</div>
+  <div style="font-family:'Unbounded',sans-serif"><small>Unbounded</small>Їжак із ґанку шукає єнота: і, ї, є, ґ</div>
+  <div style="font-family:Georgia,serif"><small>Georgia</small>Їжак із ґанку шукає єнота: і, ї, є, ґ</div>
+</div>
+<div class="tips">
+  <div class="card"><h3>Контраст</h3>Світлий текст на темному тлі або навпаки.</div>
+  <div class="card"><h3>Розмір</h3>Заголовок великий, підпис менший. Двох рівнів досить.</div>
+  <div class="card"><h3>Шар</h3>Текст має бути над фігурами, інакше його закриє малюнок.</div>
+</div>
+</div></section>
+
+<section class="sec" id="pamyatka"><div class="wrap">
+<style>
+.memo{background:linear-gradient(160deg,#d9ecff 0%,#f4fbff 55%,#e3f4ff 100%);border-radius:20px;padding:22px;color:#10243d;border:1px solid #b9d6f2}
+.memo h2{color:#12305c}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.mc{background:#fff;border-radius:14px;padding:14px 16px;border-top:7px solid;box-shadow:0 2px 0 rgba(18,48,92,.08)}
+.mc h3{font-family:var(--fb);font-weight:800;font-size:18px;margin-bottom:6px}
+.mc p,.mc li{font-size:16px;margin:0}
+.mc ul{margin:0;padding-left:18px}
+.m1{border-color:#2f7de1}.m2{border-color:#2e9b5a}.m3{border-color:#d93a3a}.m4{border-color:#e0a800}.m5{border-color:#8a5bd6}.m6{border-color:#17a2b8}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.key{background:#12305c;color:#fff;border-radius:8px;padding:6px 10px;font-size:15px;font-weight:700}
+.key span{color:#ffd9a0;margin-left:6px;font-weight:400}
+@media (max-width:820px){.mgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.mgrid{grid-template-columns:1fr}}
+</style>
+<div class="memo">
+<h2><span class="num">4</span>Пам'ятка: основне з теми</h2>
+<div class="mgrid">
+  <div class="mc m1"><h3>Растр і вектор</h3><p>Растр складається з пікселів і втрачає якість під час збільшення. Вектор складається з фігур і лишається чітким. Формат вектора: SVG.</p></div>
+  <div class="mc m2"><h3>Фігури</h3><p>Коло, прямокутник, трикутник, зірка. Для правильного кола або квадрата тримай Shift (Google Презентації) або тягни за кутову точку (Canva).</p></div>
+  <div class="mc m3"><h3>Колір</h3><p>Заливка фарбує фігуру всередині. Контур — це лінія по краю фігури. У нього є колір і товщина.</p></div>
+  <div class="mc m4"><h3>Групування</h3><p>Виділи кілька фігур і натисни «Групувати». Група рухається й змінює розмір як один об'єкт. Розгрупувати можна в будь-який момент.</p></div>
+  <div class="mc m5"><h3>Шари</h3><p>Що вище, те закриває нижче. Команди «На передній план» і «На задній план» змінюють порядок. Текст завжди клади нагору.</p></div>
+  <div class="mc m6"><h3>Текст на малюнку</h3><ul><li>Контрастний колір до тла</li><li>Великий заголовок, менший підпис</li><li>Шрифт з кирилицею: і, ї, є, ґ</li></ul></div>
+</div>
+<div class="keys" aria-label="Гарячі клавіші">
+  <div class="key">Shift<span>рівні фігури</span></div>
+  <div class="key">Ctrl+C, Ctrl+V<span>копіювати</span></div>
+  <div class="key">Ctrl+Z<span>скасувати</span></div>
+  <div class="key">Delete<span>видалити</span></div>
+  <div class="key">Ctrl+G<span>групувати в Canva</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="krok5"><div class="wrap">
+<style>
+.q{margin:16px 0;padding:18px}
+.q h3{font-size:17px;font-family:var(--fb);font-weight:800;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:16px;color:var(--muted);display:none}
+.why.show{display:block}
+.score{font-family:var(--fd);font-size:22px;margin-top:18px}
+.light{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.light button{padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800}
+.light button:hover{border-color:var(--accent)}
+</style>
+<h2><span class="num">5</span>Перевір себе</h2>
+<div id="quiz"></div>
+<div class="score" id="score"></div>
+<h3 style="font-size:20px;margin-top:34px">Як тобі урок?</h3>
+<div class="light" id="light">
+  <button data-m="Чудово! Спробуй зробити логотип свого класу.">Усе зрозуміло</button>
+  <button data-m="Нічого страшного. Відкрий чек-лист ще раз і покроково виконай пункти.">Є запитання</button>
+  <button data-m="Напиши вчителеві в чаті, що саме не вийшло. Разом розберемо.">Потрібна допомога</button>
+</div>
+<p id="lmsg" style="margin-top:12px;font-weight:700"></p>
+</div></section>
+
+<section class="sec" id="krok6"><div class="wrap">
+<style>
+.gg{display:grid;grid-template-columns:1fr 280px;gap:16px;align-items:stretch;margin-top:14px}
+.gt{width:100%;border-collapse:collapse}
+.gt td{padding:10px 6px;border-bottom:1px solid var(--line);font-size:17px}
+.gt td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.safe{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:700}
+.safe input{width:22px;height:22px;margin-top:2px;accent-color:var(--good);flex:none}
+.total{background:var(--night);color:#eaf3ff;display:grid;place-items:center;text-align:center;border-radius:14px;padding:18px;border:0}
+.total .big{font-family:var(--fd);font-size:76px;font-weight:800;line-height:1;color:#ffd9a0}
+.total small{display:block;font-family:var(--fb);font-size:18px;color:#bcd0ea;font-weight:700}
+.total div+div{margin-top:10px;font-weight:800;font-size:19px}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.chip{padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.chip b{display:block;font-family:var(--fd);font-size:16px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:760px){.gg{grid-template-columns:1fr}.scale{grid-template-columns:1fr 1fr}}
+</style>
+<h2><span class="num">6</span>Оцінка за урок</h2>
+<p>Сторінка підрахує орієнтовну оцінку за 12-бальною шкалою з твоїх результатів. Остаточну оцінку виставляє вчитель.</p>
+<div class="gg">
+  <div class="card">
+    <table class="gt">
+      <tr><td>Листівка: пункти чек-листа (по 1 балу)</td><td><span id="g-ed">0</span> із 6</td></tr>
+      <tr><td>Тест: правильні відповіді (по 1 балу)</td><td><span id="g-q">0</span> із 5</td></tr>
+      <tr><td>Безпека й вправа для очей</td><td><span id="g-s">0</span> із 1</td></tr>
+    </table>
+    <label class="safe"><input type="checkbox" id="safe"><span>Я дотримувався(лася) правил безпеки й виконав(ла) вправу для очей</span></label>
+  </div>
+  <div class="card total"><div><div class="big" id="g-t">0</div><small>із 12 балів</small></div><div id="g-l">Поки що немає балів</div></div>
+</div>
+<div class="scale" aria-label="Рівні навчальних досягнень">
+  <div class="chip" data-min="1" data-max="3"><b>1–3</b>Початковий</div>
+  <div class="chip" data-min="4" data-max="6"><b>4–6</b>Середній</div>
+  <div class="chip" data-min="7" data-max="9"><b>7–9</b>Достатній</div>
+  <div class="chip" data-min="10" data-max="12"><b>10–12</b>Високий</div>
+</div>
+</div></section>
+
+<style>.foot{padding:26px 0 40px;color:var(--muted);font-size:15px}</style>
+<footer class="foot"><div class="wrap">Урок інформатики, 6 клас НУШ. Тема: створення, редагування і форматування векторних зображень, додавання тексту до графічних зображень.</div></footer>
+
+<style>
+.sec[hidden]{display:none}
+.steps a[aria-current="page"]{background:#ffd9b8;border-color:#ffd9b8;color:#4a2300}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.pn button{padding:12px 20px;border-radius:999px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:800}
+.pn button.next{background:var(--accent);color:#fff}
+.pn button:hover{filter:brightness(1.08)}
+</style>
+<style>
+.hero .wrap{position:relative}
+.elfbox{position:absolute;right:18px;top:-6px;width:210px;display:flex;flex-direction:column;align-items:center;z-index:1}
+.bubble{position:relative;background:#fff7ee;color:#10243d;border-radius:14px;padding:10px 12px;font-size:15px;font-weight:700;line-height:1.35;min-height:76px;width:100%}
+.bubble::after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-top-color:#fff7ee;border-bottom:0}
+.elf{width:190px;height:auto;margin-top:10px}
+@media (min-width:821px){.hero h1,.hero p,.hero .goal,.hero .steps{max-width:calc(100% - 250px)}}
+@media (max-width:820px){.elfbox{position:static;margin:20px auto 0}}
+</style>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var NS='http://www.w3.org/2000/svg';
+var DEFTXT='Напиши своє привітання';
+var st={ed:0,quiz:0,safe:0};
+function updGrade(){
+  var t=st.ed+st.quiz+st.safe;
+  var g=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v};
+  g('g-ed',st.ed);g('g-q',st.quiz);g('g-s',st.safe);g('g-t',t);
+  var lv=t===0?'Поки що немає балів':t<=3?'Початковий рівень':t<=6?'Середній рівень':t<=9?'Достатній рівень':'Високий рівень';
+  g('g-l',lv);
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',t>=+c.getAttribute('data-min')&&t<=+c.getAttribute('data-max'))});
+}
+
+/* ---------- Сніжинка для демонстрації ---------- */
+function flakeLines(){
+  var a=[[0,0,0,-42],[0,-24,11,-35],[0,-24,-11,-35],[0,-34,7,-42],[0,-34,-7,-42]];
+  var out=[];
+  for(var i=0;i<6;i++){a.forEach(function(l){out.push({r:i*60,l:l})})}
+  return out;
+}
+var lines=flakeLines();
+function flakeSVG(){
+  var g='<g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none">';
+  lines.forEach(function(o){var l=o.l;g+='<line x1="'+l[0]+'" y1="'+l[1]+'" x2="'+l[2]+'" y2="'+l[3]+'" transform="rotate('+o.r+')"/>'});
+  return g+'</g>';
+}
+$('#vect').innerHTML=flakeSVG();
+$('#heroFlake').innerHTML=flakeSVG().replace('currentColor','#ffffff');
+(function(){
+  var c=$('#rast'),x=c.getContext('2d');
+  x.clearRect(0,0,30,30);
+  x.translate(15,15);x.scale(0.3,0.3);
+  x.strokeStyle='#1f6fd1';x.lineWidth=4;x.lineCap='round';
+  lines.forEach(function(o){
+    x.save();x.rotate(o.r*Math.PI/180);x.beginPath();x.moveTo(o.l[0],o.l[1]);x.lineTo(o.l[2],o.l[3]);x.stroke();x.restore();
+  });
+})();
+var zoom=$('#zoom');
+function zmsg(v){
+  if(v<2.5)return 'Поки що обидві сніжинки виглядають гарно.';
+  if(v<6)return 'Растр уже втрачає чіткість, на краях видно сходинки.';
+  return 'Растр розсипався на квадрати-пікселі, а векторна сніжинка чітка. Так працюють фігури: комп\'ютер перераховує їх під новий розмір.';
+}
+zoom.addEventListener('input',function(){
+  var v=parseFloat(zoom.value);
+  $('#zval').textContent='×'+v;
+  $('#rast').style.transform='scale('+v+')';
+  $('#vect').style.transform='scale('+v+')';
+  $('#zmsg').textContent=zmsg(v);
+});
+
+/* ---------- Редактор ---------- */
+var svg=$('#ed'),scene=$('#scene'),over=$('#over'),bgr=$('#bgr');
+var objs=[],sel=[],nid=1,ngid=1,drag=null;
+var flags={color:false,order:false,copied:false};
+var defs={
+  circle:{w:90,h:90,fill:'#ffffff',stroke:'#9db8d6',sw:2},
+  rect:{w:100,h:80,fill:'#8b5a2b',stroke:'#5b3a1a',sw:2},
+  tri:{w:100,h:90,fill:'#2e8b57',stroke:'#1b5e3a',sw:2},
+  star:{w:70,h:70,fill:'#ffffff',stroke:'#bcd3ee',sw:1},
+  text:{w:0,h:0,fill:'#ffffff',stroke:'none',sw:0,text:'Напиши своє привітання',fs:36,font:'Nunito'}
+};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function add(type,x,y,extra){
+  var o=Object.assign({type:type,x:x,y:y,gid:null},defs[type],extra||{});
+  o.id=nid++;objs.push(o);return o;
+}
+function byId(id){for(var i=0;i<objs.length;i++)if(objs[i].id===id)return objs[i]}
+function starPts(o){
+  var cx=o.x+o.w/2,cy=o.y+o.h/2,p=[];
+  for(var i=0;i<12;i++){
+    var f=i%2===0?1:0.55,a=(-90+i*30)*Math.PI/180;
+    p.push((cx+o.w/2*f*Math.cos(a)).toFixed(1)+','+(cy+o.h/2*f*Math.sin(a)).toFixed(1));
+  }
+  return p.join(' ');
+}
+function shape(o){
+  var a='data-id="'+o.id+'" fill="'+o.fill+'" stroke="'+o.stroke+'" stroke-width="'+o.sw+'" stroke-linejoin="round"';
+  if(o.type==='rect')return '<rect x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.h+'" rx="4" '+a+'/>';
+  if(o.type==='circle')return '<ellipse cx="'+(o.x+o.w/2)+'" cy="'+(o.y+o.h/2)+'" rx="'+(o.w/2)+'" ry="'+(o.h/2)+'" '+a+'/>';
+  if(o.type==='tri')return '<polygon points="'+(o.x+o.w/2)+','+o.y+' '+(o.x+o.w)+','+(o.y+o.h)+' '+o.x+','+(o.y+o.h)+'" '+a+'/>';
+  if(o.type==='star')return '<polygon points="'+starPts(o)+'" '+a+'/>';
+  return '<text x="'+o.x+'" y="'+(o.y+o.fs)+'" font-size="'+o.fs+'" font-weight="700" font-family="'+o.font+', Arial, sans-serif" data-id="'+o.id+'" fill="'+o.fill+'">'+esc(o.text)+'</text>';
+}
+function draw(){
+  scene.innerHTML=objs.map(shape).join('');
+  over.innerHTML='';
+  sel.forEach(function(id){
+    var el=scene.querySelector('[data-id="'+id+'"]');if(!el)return;
+    var b;try{b=el.getBBox()}catch(_){return}var r=document.createElementNS(NS,'rect');
+    r.setAttribute('x',b.x-4);r.setAttribute('y',b.y-4);r.setAttribute('width',b.width+8);r.setAttribute('height',b.height+8);
+    r.setAttribute('fill','none');r.setAttribute('stroke','#ffb347');r.setAttribute('stroke-width','2');r.setAttribute('stroke-dasharray','6 4');
+    over.appendChild(r);
+  });
+  ui();check();
+}
+function selectObj(id,additive){
+  var o=byId(id),ids=o.gid?objs.filter(function(q){return q.gid===o.gid}).map(function(q){return q.id}):[id];
+  if(additive){
+    var has=sel.indexOf(id)>-1;
+    if(has)sel=sel.filter(function(s){return ids.indexOf(s)<0});
+    else ids.forEach(function(i){if(sel.indexOf(i)<0)sel.push(i)});
+  }else sel=ids;
+}
+function selObjs(){return sel.map(byId).filter(Boolean)}
+
+/* панель властивостей */
+var props=$('#props');
+function ui(){
+  var list=selObjs(),o=list[0];
+  props.disabled=!o;
+  if(!o)return;
+  var isText=o.type==='text';
+  $('#pfill').value=o.fill;
+  $('#pstroke').value=o.stroke==='none'?'#ffffff':o.stroke;
+  $('#lw').style.display=$('#lh').style.display=isText?'none':'';
+  $('#lt').style.display=$('#lf').style.display=$('#lfont').style.display=isText?'':'none';
+  $('#pstroke').parentNode.style.display=isText?'none':'';
+  if(!isText){$('#pw').value=o.w;$('#ph').value=o.h}
+  else{$('#ptext').value=o.text;$('#pfs').value=o.fs;$('#pfont').value=o.font}
+}
+function each(fn){selObjs().forEach(fn);draw()}
+$('#pfill').addEventListener('input',function(e){flags.color=true;each(function(o){o.fill=e.target.value})});
+$('#pstroke').addEventListener('input',function(e){flags.color=true;each(function(o){if(o.type!=='text')o.stroke=e.target.value})});
+$('#pw').addEventListener('input',function(e){each(function(o){if(o.type!=='text')o.w=+e.target.value})});
+$('#ph').addEventListener('input',function(e){each(function(o){if(o.type!=='text')o.h=+e.target.value})});
+$('#ptext').addEventListener('input',function(e){each(function(o){if(o.type==='text')o.text=e.target.value})});
+$('#pfs').addEventListener('input',function(e){each(function(o){if(o.type==='text')o.fs=+e.target.value})});
+$('#pfont').addEventListener('change',function(e){each(function(o){if(o.type==='text')o.font=e.target.value})});
+$('#pbg').addEventListener('input',function(e){bgr.setAttribute('fill',e.target.value)});
+
+/* додавання */
+document.querySelectorAll('[data-add]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var n=objs.length,o=add(b.getAttribute('data-add'),70+(n%7)*45,50+(n%5)*40);
+    sel=[o.id];draw();
+  });
+});
+/* дії */
+$('#grp').addEventListener('click',function(){
+  if(sel.length<2)return;var g=ngid++;selObjs().forEach(function(o){o.gid=g});draw();
+});
+$('#ungrp').addEventListener('click',function(){selObjs().forEach(function(o){o.gid=null});draw()});
+function reorder(toFront){
+  var s=selObjs();if(!s.length)return;
+  var rest=objs.filter(function(o){return s.indexOf(o)<0});
+  objs=toFront?rest.concat(s):s.concat(rest);flags.order=true;draw();
+}
+$('#front').addEventListener('click',function(){reorder(true)});
+$('#back').addEventListener('click',function(){reorder(false)});
+$('#dup').addEventListener('click',function(){
+  var map={},ns=[];
+  selObjs().forEach(function(o){
+    var c=Object.assign({},o);c.x+=20;c.y+=20;c.id=nid++;
+    if(o.gid){if(!map[o.gid])map[o.gid]=ngid++;c.gid=map[o.gid]}
+    objs.push(c);ns.push(c.id);
+  });
+  if(ns.length){sel=ns;draw()}
+});
+function removeSel(){objs=objs.filter(function(o){return sel.indexOf(o.id)<0});sel=[];draw()}
+$('#del').addEventListener('click',removeSel);
+$('#clear').addEventListener('click',function(){objs=[];sel=[];flags={color:false,order:false,copied:false};draw()});
+
+/* перетягування */
+function pt(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+svg.addEventListener('pointerdown',function(e){
+  var t=e.target.closest?e.target.closest('[data-id]'):null;
+  if(t&&scene.contains(t)){
+    var id=+t.getAttribute('data-id');
+    if(e.shiftKey)selectObj(id,true);
+    else if(sel.indexOf(id)<0)selectObj(id,false);
+    var p=pt(e);drag={x:p.x,y:p.y};
+    try{svg.setPointerCapture(e.pointerId)}catch(_){}
+  }else{sel=[]}
+  draw();
+});
+svg.addEventListener('pointermove',function(e){
+  if(!drag)return;
+  var p=pt(e),dx=p.x-drag.x,dy=p.y-drag.y;drag={x:p.x,y:p.y};
+  selObjs().forEach(function(o){o.x+=dx;o.y+=dy});draw();
+});
+function endDrag(){drag=null}
+svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+document.addEventListener('keydown',function(e){
+  if(!sel.length)return;
+  var tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select')return;
+  var d={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];
+  if(d){e.preventDefault();selObjs().forEach(function(o){o.x+=d[0];o.y+=d[1]});draw()}
+  else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removeSel()}
+});
+
+/* чек-лист */
+function check(){
+  var types={};objs.forEach(function(o){if(o.type!=='text')types[o.type]=1});
+  var gc={};objs.forEach(function(o){if(o.gid)gc[o.gid]=(gc[o.gid]||0)+1});
+  var groups=Object.keys(gc).filter(function(k){return gc[k]>=2}).length;
+  var hasText=objs.some(function(o){return o.type==='text'&&o.text.trim()&&o.text.trim()!==DEFTXT});
+  var items=[
+    ['Є 4 різні фігури (коло, прямокутник, трикутник, зірка)',Object.keys(types).length>=4],
+    ['Змінено заливку або контур',flags.color],
+    ['Створено 2 групи об\'єктів',groups>=2],
+    ['Змінено порядок шарів',flags.order],
+    ['Додано власне привітання, яке ти придумав(ла) сам(а)',hasText],
+    ['Скопійовано SVG',flags.copied]
+  ];
+  var n=items.filter(function(i){return i[1]}).length;
+  $('#check').innerHTML=items.map(function(i){return '<li class="'+(i[1]?'ok':'')+'"><span class="box" aria-hidden="true">'+(i[1]?'✓':'')+'</span><span>'+i[0]+'</span></li>'}).join('');
+  $('#prog').textContent=n+' із 6';st.ed=n;updGrade();
+  $('#done').classList.toggle('show',n===6);
+}
+function svgCode(){
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">\n<rect width="640" height="400" fill="'+bgr.getAttribute('fill')+'"/>\n'+scene.innerHTML.replace(/ data-id="\d+"/g,'')+'\n</svg>';
+}
+$('#copy').addEventListener('click',function(){
+  var code=svgCode(),box=$('#code');
+  box.value=code;box.style.display='block';box.select();
+  try{navigator.clipboard.writeText(code).catch(function(){})}catch(_){}
+  flags.copied=true;check();
+});
+
+/* зразок */
+$('#sample').addEventListener('click',function(){
+  objs=[];sel=[];flags={color:true,order:true,copied:false};
+  bgr.setAttribute('fill','#17335f');$('#pbg').value='#17335f';
+  var g1=ngid++,g2=ngid++;
+  // ялинка
+  add('rect',388,265,{w:24,h:40,fill:'#7a4a22',stroke:'#4d2d12',gid:g2});
+  add('tri',330,190,{w:140,h:95,fill:'#2a7d4f',stroke:'#1b5e3a',gid:g2});
+  add('tri',345,130,{w:110,h:85,fill:'#2e8b57',stroke:'#1b5e3a',gid:g2});
+  add('tri',360,80,{w:80,h:70,fill:'#339a62',stroke:'#1b5e3a',gid:g2});
+  add('circle',362,238,{w:16,h:16,fill:'#d93a3a',stroke:'#8f1f1f',gid:g2});
+  add('circle',412,222,{w:16,h:16,fill:'#ffd54a',stroke:'#c99a00',gid:g2});
+  add('circle',386,168,{w:14,h:14,fill:'#d93a3a',stroke:'#8f1f1f',gid:g2});
+  add('circle',378,108,{w:12,h:12,fill:'#ffd54a',stroke:'#c99a00',gid:g2});
+  add('star',376,40,{w:48,h:48,fill:'#ffd54a',stroke:'#e0a800',sw:2,gid:g2});
+  // подарунок
+  add('rect',150,235,{w:110,h:70,fill:'#c0392b',stroke:'#7d241b',gid:g1});
+  add('rect',198,235,{w:14,h:70,fill:'#ffd54a',stroke:'#c99a00',gid:g1});
+  add('rect',150,263,{w:110,h:14,fill:'#ffd54a',stroke:'#c99a00',gid:g1});
+  add('circle',183,217,{w:22,h:22,fill:'#ffd54a',stroke:'#c99a00',gid:g1});
+  add('circle',205,217,{w:22,h:22,fill:'#ffd54a',stroke:'#c99a00',gid:g1});
+  // сніжинки
+  add('star',60,40,{w:40,h:40});add('star',250,70,{w:28,h:28});add('star',560,60,{w:44,h:44});
+  add('star',520,180,{w:26,h:26});add('star',110,150,{w:30,h:30});
+  add('text',130,322,{text:'З Різдвом Христовим!',fs:40,font:'Nunito',fill:'#ffd9a0'});
+  draw();
+});
+
+/* ---------- Тест ---------- */
+var qs=[
+  {q:'Яке зображення не втрачає якість під час збільшення?',o:['Растрове','Векторне','Жодне'],a:1,w:'Вектор зберігає формули фігур, тому комп\'ютер малює їх чітко в будь-якому розмірі.'},
+  {q:'З чого складається векторне зображення?',o:['З пікселів','З пікселів і текстів','З простих об\'єктів: фігур і ліній'],a:2,w:'Кожна фігура описана параметрами: положенням, розміром, кольором.'},
+  {q:'Що робить команда «Групувати»?',o:['Об\'єднує кілька об\'єктів в один','Видаляє об\'єкти','Змінює колір об\'єктів'],a:0,w:'Згруповані об\'єкти рухаються й змінюють розмір разом.'},
+  {q:'Як намалювати правильне коло в Google Презентаціях?',o:['Прямокутник із Alt','Овал із затиснутою клавішею Shift','Лінія з Ctrl'],a:1,w:'Shift зберігає однакову ширину й висоту, тому овал стає колом.'},
+  {q:'Який формат зберігає векторне зображення?',o:['SVG','JPG','MP3'],a:0,w:'SVG записує фігури як текст-опис, його можна відкрити в браузері.'}
+];
+var done=0,score=0;
+var quiz=$('#quiz');
+qs.forEach(function(q,i){
+  var d=document.createElement('div');d.className='card q';
+  d.innerHTML='<h3>'+(i+1)+'. '+q.q+'</h3><div class="opts"></div><div class="why"></div>';
+  var opts=d.querySelector('.opts'),why=d.querySelector('.why');
+  q.o.forEach(function(t,j){
+    var b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.addEventListener('click',function(){
+      var bs=opts.querySelectorAll('button');
+      bs.forEach(function(x){x.disabled=true});
+      bs[q.a].classList.add('right');
+      if(j===q.a)score++;else b.classList.add('wrong');st.quiz=score;updGrade();
+      why.textContent=(j===q.a?'Вірно. ':'Не зовсім. ')+q.w;why.classList.add('show');
+      done++;
+      if(done===qs.length){$('#score').textContent='Результат: '+score+' із '+qs.length}
+    });
+    opts.appendChild(b);
+  });
+  quiz.appendChild(d);
+});
+$('#light').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(b)$('#lmsg').textContent=b.getAttribute('data-m');
+});
+
+var eyeSteps=[
+  {t:'Швидко кліпай очима',s:6,a:'b'},
+  {t:'Дивись вліво і вправо',s:8,a:'h'},
+  {t:'Дивись угору і вниз',s:8,a:'v'},
+  {t:'Намалюй очима велике коло',s:8,a:'c'},
+  {t:'Подивись у вікно на далекий предмет',s:10,a:'f'},
+  {t:'Заплющ очі й розслабся',s:8,a:'z'}
+];
+var eyeTimer=null,eyeI=0,eyeLeft=0,eyeMode='idle';
+var pupils=document.querySelectorAll('.pupil'),lids=document.querySelectorAll('.eye'),eyeT0=performance.now();
+function eyeFrame(now){
+  var t=(now-eyeT0)/1000,x=0,y=0,sc=1,ly=1,k;
+  if(eyeMode==='h'){x=Math.sin(t*2.2)*17}
+  else if(eyeMode==='v'){y=Math.sin(t*2.4)*12}
+  else if(eyeMode==='c'){x=Math.sin(t*1.7)*17;y=-Math.cos(t*1.7)*12}
+  else if(eyeMode==='b'){k=t%0.9;ly=(k>0.65&&k<0.82)?0.08:1}
+  else if(eyeMode==='f'){sc=0.7}
+  else if(eyeMode==='z'){ly=0.08}
+  else{x=Math.sin(t*0.9)*9;y=Math.sin(t*0.6)*4;k=t%3.4;ly=(k>3.2)?0.1:1}
+  pupils.forEach(function(e){e.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+sc+')'});
+  lids.forEach(function(e){e.style.transform='scaleY('+ly+')'});
+  requestAnimationFrame(eyeFrame);
+}
+requestAnimationFrame(eyeFrame);
+function eyeShow(){
+  var s=eyeSteps[eyeI];
+  $('#etext').textContent=s.t;
+  eyeMode=s.a||'idle';
+  $('#ecount').textContent='Крок '+(eyeI+1)+' із '+eyeSteps.length+', залишилося '+eyeLeft+' с';
+}
+function eyeTick(){
+  eyeLeft--;
+  if(eyeLeft<=0){
+    eyeI++;
+    if(eyeI>=eyeSteps.length){
+      clearInterval(eyeTimer);eyeTimer=null;
+      eyeMode='idle';$('#etext').textContent='Молодець! Очі відпочили.';
+      $('#ecount').textContent='Тепер познач це в розділі «Оцінка».';$('#eyebtn').textContent='Повторити вправу';return;
+    }
+    eyeLeft=eyeSteps[eyeI].s;
+  }
+  eyeShow();
+}
+$('#eyebtn').addEventListener('click',function(){
+  if(eyeTimer)clearInterval(eyeTimer);
+  eyeI=0;eyeLeft=eyeSteps[0].s;eyeShow();
+  $('#eyebtn').textContent='Почати спочатку';
+  eyeTimer=setInterval(eyeTick,1000);
+});
+$('#safe').addEventListener('change',function(e){st.safe=e.target.checked?1:0;updGrade()});
+[['gs','cv'],['cv','gs']].forEach(function(p){
+  $('#tab-'+p[0]).addEventListener('click',function(){
+    $('#tab-'+p[0]).setAttribute('aria-selected','true');$('#tab-'+p[1]).setAttribute('aria-selected','false');
+    $('#pan-'+p[0]).hidden=false;$('#pan-'+p[1]).hidden=true;
+  });
+});
+var tips={bezpeka:'Привіт! Я ельфійка Зоряна. Спочатку подбаємо про очі й поставу.',krok1:'Потягни повзунок і подивись, хто не боїться збільшення: растр чи вектор.',krok2:'Малюй фігури й не забудь про групи та шари. Привітання придумай сам(а)!',krok3:'Текст має добре читатися. Перевір літери і, ї, є, ґ.',pamyatka:'Це найважливіше з теми. Перечитай, перш ніж іти далі.',krok5:'Відповідай уважно, я в тебе вірю!',krok6:'Молодець! Подивись свою оцінку. Остаточну виставить вчитель.'};
+var talkUntil=0;
+function elfFrame(now){
+  var t=now/1000,E=function(id){return document.getElementById(id)};
+  if(!E('head')){return}
+  E('head').setAttribute('transform','translate(0 '+(Math.sin(t*2)*1.6).toFixed(2)+') rotate('+(Math.sin(t*1.3)*1.8).toFixed(2)+' 100 140)');
+  E('bell').setAttribute('transform','rotate('+(Math.sin(t*3.2)*16).toFixed(1)+' 172 44)');
+  E('pencil').setAttribute('transform','translate('+(Math.sin(t*7)*2.5).toFixed(2)+' '+(Math.sin(t*3.5)*1.5).toFixed(2)+')');
+  var ls=(t%3.6>3.4)?0.1:1;
+  [['eyeL',82],['eyeR',118]].forEach(function(a){E(a[0]).setAttribute('transform','translate('+a[1]+' 96) scale(1 '+ls+') translate('+(-a[1])+' -96)')});
+  var px=(Math.sin(t*0.8)*2).toFixed(2),py=(Math.sin(t*0.6)).toFixed(2);
+  ['pupL','pupR'].forEach(function(id){E(id).setAttribute('transform','translate('+px+' '+py+')')});
+  var ms=(performance.now()<talkUntil)?0.55+0.45*Math.abs(Math.sin(t*13)):1;
+  E('mouth').setAttribute('transform','translate(100 122) scale(1 '+ms.toFixed(2)+') translate(-100 -122)');
+  requestAnimationFrame(elfFrame);
+}
+requestAnimationFrame(elfFrame);
+var order=['bezpeka','krok1','krok2','krok3','pamyatka','krok5','krok6'];
+var names={bezpeka:'Техніка безпеки',krok1:'Растр чи вектор',krok2:'Малюємо листівку',krok3:'Текст на малюнку',pamyatka:'Пам\'ятка',krok5:'Перевір себе',krok6:'Оцінка'};
+function showSec(id){
+  if(order.indexOf(id)<0)id=order[0];
+  order.forEach(function(k){var e=document.getElementById(k);if(e)e.hidden=(k!==id)});
+  document.querySelectorAll('.steps a').forEach(function(a){
+    if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  draw();
+  var eb=document.getElementById('elfsay');if(eb){eb.textContent=tips[id]||'';talkUntil=performance.now()+2200}
+  try{document.querySelector('.steps').scrollIntoView({block:'start'})}catch(_){}
+}
+function goSec(id){if(location.hash==='#'+id)showSec(id);else location.hash=id}
+order.forEach(function(id,i){
+  var sec=document.getElementById(id);if(!sec)return;
+  var d=document.createElement('div');d.className='pn';
+  var prev=document.createElement('button');
+  if(i>0){prev.textContent='← '+names[order[i-1]];prev.addEventListener('click',function(){goSec(order[i-1])})}else prev.style.visibility='hidden';
+  var next=document.createElement('button');next.className='next';
+  if(i<order.length-1){next.textContent=names[order[i+1]]+' →';next.addEventListener('click',function(){goSec(order[i+1])})}else next.style.visibility='hidden';
+  d.appendChild(prev);d.appendChild(next);
+  sec.querySelector('.wrap').appendChild(d);
+});
+document.querySelectorAll('.steps a').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();goSec(a.getAttribute('href').slice(1))});
+});
+window.addEventListener('hashchange',function(){showSec(location.hash.slice(1))});
+showSec(location.hash.slice(1));
+draw();
+})();
+</script>
+</body>
+</html>
